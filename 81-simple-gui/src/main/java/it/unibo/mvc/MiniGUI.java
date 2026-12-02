@@ -1,8 +1,11 @@
 package it.unibo.mvc;
 
+import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
+
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.Toolkit;
@@ -35,13 +38,25 @@ public class MiniGUI {
         canvas.add(write, BorderLayout.CENTER);
         frame.setContentPane(canvas);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        //part 1
+        final JPanel myCanvas = new JPanel();
+        myCanvas.setLayout(new BoxLayout(myCanvas, BoxLayout.LINE_AXIS));
+        canvas.add(myCanvas, BorderLayout.CENTER); //do i need to remove stuff before this?
+        myCanvas.add(write);
+
+        //part 2
+        final JTextField myTextField = new JTextField("Result", 15);
+        canvas.add(myTextField, BorderLayout.NORTH);
+
         /*
          * Handlers
          */
+        //part 3 (change ActionListener for JButton write)
         write.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(final ActionEvent e) {
-                IO.println(randomGenerator.nextInt());
+                myTextField.setText(Integer.toString(randomGenerator.nextInt()));
             }
         });
     }
