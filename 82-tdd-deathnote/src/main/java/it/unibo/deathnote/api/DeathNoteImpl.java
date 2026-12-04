@@ -6,7 +6,7 @@ import java.util.Objects;
 
 public class DeathNoteImpl implements DeathNote {
 
-    final int RULES_NUMBER = 12;
+    public final static int RULES_NUMBER = 13;
 
     private Map<String, Death> notebook;
     private String lastWrittenName;
@@ -58,7 +58,7 @@ public class DeathNoteImpl implements DeathNote {
 
     @Override
     public String getRule(int ruleNumber) throws IllegalArgumentException {
-        if (ruleNumber < 0 || ruleNumber > RULES_NUMBER) {
+        if (ruleNumber <= 0 || ruleNumber > RULES_NUMBER) {
             throw new IllegalArgumentException("Error: rule number " + ruleNumber + " is nonexistent");
         }
         return DeathNote.RULES.get(ruleNumber + 1); //using a magic number for indexing reasons
