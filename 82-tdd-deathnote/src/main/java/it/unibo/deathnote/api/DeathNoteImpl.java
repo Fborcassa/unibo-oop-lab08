@@ -67,13 +67,18 @@ public class DeathNoteImpl implements DeathNote {
     @Override
     public void writeName(String name) {
         Objects.requireNonNull(name);
+        if (name.isBlank()) { return; }
+        lastWrittenName = name;
         this.notebook.computeIfAbsent(name, k -> new Death());
     }
 
     @Override
     public boolean writeDeathCause(String cause) {
-        Objects.requireNonNull(lastWrittenName);
-        //TODO fare check che lastWrittenName non abbia già roba scritta
+        try {
+            Objects.requireNonNull(lastWrittenName);
+        } catch (NullPointerException e) {
+            throw new NullPointerException("error, a name must be written before the cause of death");
+        }
         notebook.put(lastWrittenName, updateDeath((d) -> d.writeCause(cause)));
         return true;
     }
